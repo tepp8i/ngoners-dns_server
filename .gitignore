@@ -1,0 +1,23 @@
+# === Runtime data — chứa secrets (password hash, JWT keys, SQLite DB, query logs) ===
+adguard/conf/
+adguard/work/
+npm/data/
+npm/letsencrypt/
+
+# === Backup archives ===
+backups/
+
+# === macOS ===
+.DS_Store
+._*
+
+# === Editors ===
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+
+# === Environment / local overrides ===
+.env
+.env.local

@@ -1,0 +1,18 @@
+services:
+  adguard:
+    image: adguard/adguardhome:v0.107.74
+    container_name: adguard-home
+    restart: unless-stopped
+    ports:
+      - "53:53/tcp"
+      - "53:53/udp"
+      - "127.0.0.1:3000:3000/tcp"  # backdoor loopback — recovery khi NPM hỏng; LAN không access được
+    volumes:
+      - ./work:/opt/adguardhome/work
+      - ./conf:/opt/adguardhome/conf
+    networks:
+      - ngoner-net
+
+networks:
+  ngoner-net:
+    external: true
