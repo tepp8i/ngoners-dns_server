@@ -66,10 +66,10 @@ Stack có 3 script trong `scripts/` chạy qua cron, full backup `adguard/` + `n
 | `10 12 * * 0` (Chủ Nhật 12:10) | `promote.sh Weekly` | Copy backup hôm đó vào `Weekly/` |
 | `15 12 * * *` (hàng ngày 12:15) | `cleanup-daily.sh` | Xoá `Daily/` >3 ngày (Monthly/Weekly không động) |
 
-**Retention**:
-- `Daily/` — 3 ngày gần nhất
-- `Weekly/` — mỗi Chủ Nhật, **không auto-cleanup** (xoá tay khi cần)
-- `Monthly/` — mỗi ngày 1, **không auto-cleanup**
+**Retention** (auto-cleanup):
+- `Daily/` — 3 ngày gần nhất (xoá bởi `cleanup-daily.sh`, sort theo mtime)
+- `Weekly/` — 4 bản gần nhất (xoá bởi `promote.sh` ngay sau khi copy, sort theo filename)
+- `Monthly/` — 3 bản gần nhất (xoá bởi `promote.sh` ngay sau khi copy, sort theo filename)
 
 **Loại backup**: hot tar (không stop container). SQLite NPM có thể inconsistent nếu admin thao tác đúng lúc backup — xác suất thấp ở 12:00 trưa.
 

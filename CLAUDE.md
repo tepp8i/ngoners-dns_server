@@ -26,7 +26,7 @@ Chi tiết kiến trúc, file layout, network design, và các bước triển k
 - Upstream DNS: **plain DNS 8.8.8.8, 1.1.1.1** — không DoH/DoT.
 - AdGuard Web UI: đặt **sau NPM** tại `adguard.ngon.lan`, không expose port 80.
 - Client LAN: cấu hình DNS **thủ công** trên từng máy, không động vào router DHCP.
-- Backup: **tự động qua cron + 3 script trong `scripts/`**, full tar `adguard/` + `npm/` mỗi ngày 12:00, output vào `backups/{Daily,Weekly,Monthly}/`. Retention: Daily 3 ngày (auto-cleanup), Weekly/Monthly **không auto-cleanup**.
+- Backup: **tự động qua cron + 3 script trong `scripts/`**, full tar `adguard/` + `npm/` mỗi ngày 12:00, output vào `backups/{Daily,Weekly,Monthly}/`. Retention auto-cleanup: Daily 3 ngày, Weekly 4 bản, Monthly 3 bản.
 
 Nếu cần đổi bất kỳ điểm nào ở trên, **PHẢI hỏi user trước**.
 
